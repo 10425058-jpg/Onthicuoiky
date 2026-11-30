@@ -5,6 +5,9 @@
 
 ## 1. Information Representation (Slides 4–6)
 
+![Bit, nibble and byte](assets/lecture-1/bit-byte.svg)
+
+
 Computers use numbers to represent and process information precisely.
 
 | Unit | Meaning |
@@ -33,6 +36,9 @@ A **weighted-positional number system** uses the position of each digit to deter
 Hexadecimal: A = 10, B = 11, C = 12, D = 13, E = 14, F = 15.
 
 ### Positional value
+
+![Binary positional weights](assets/lecture-1/place-value.svg)
+
 
 $$
 (a_n\ldots a_0.f_1\ldots f_m)_R
@@ -99,6 +105,9 @@ For a mixed number, convert the integer and fractional parts separately.
 
 ### 3.5 Conversion Between Bases
 
+![Binary to hexadecimal: groups of four](assets/lecture-1/base-groups.svg)
+
+
 General method: source base → decimal → target base.
 
 Shortcuts:
@@ -128,6 +137,9 @@ Group integer bits from right to left and fractional bits from left to right, st
 
 ### 3.6 Applications
 
+![Memory: byte addresses and words](assets/lecture-1/memory-address.svg)
+
+
 Number systems are used in logic function simplification (e.g., Quine–McCluskey) and memory addressing. Binary-based memory sizes often use powers of 2.
 
 Example (slide 20): 2¹⁰ = 1024 bytes, 4 bytes per word.
@@ -137,6 +149,9 @@ Example (slide 20): 2¹⁰ = 1024 bytes, 4 bytes per word.
 - Each word contains 4 consecutive bytes.
 
 ## 4. Negative Numbers (Slides 21–38)
+
+![8-bit representation of −5](assets/lecture-1/signed-bits.svg)
+
 
 **Unsigned numbers** represent non-negative values only. **Signed numbers** represent positive numbers, negative numbers and zero.
 
@@ -250,6 +265,9 @@ The binary point is at a fixed, assumed position. Fixed-point numbers have a lim
 
 ### 5.2 Floating-Point
 
+![Floating-point example from the lecture](assets/lecture-1/float-format.svg)
+
+
 Floating-point numbers can represent very large or very small values.
 
 Three parts: **sign | mantissa | exponent**.
@@ -337,6 +355,9 @@ The character '0' has an ASCII code different from the numeric binary value 0.
 Transmission errors can change bits. Error detection allows a receiver to request retransmission.
 
 ### 8.1 Parity Bit
+
+![Even parity: an extra bit detects a single bit error](assets/lecture-1/parity.svg)
+
 
 An extra bit is added to control the total number of 1s.
 

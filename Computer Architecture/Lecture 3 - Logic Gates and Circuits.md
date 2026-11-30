@@ -5,6 +5,9 @@
 
 ## 1. Logic Gates and Symbols (Slides 4–7)
 
+![Seven common logic gates](assets/lecture-3/logic-symbols.svg)
+
+
 A logic gate performs a Boolean operation on one or more binary inputs and produces a binary output (0 or 1).
 
 | Gate | Boolean expression | Output is 1 when... | Symbol description |
@@ -109,6 +112,9 @@ F4 = (A + B) · C'.
 
 ## 4. Universal Gates (Slides 11–13)
 
+![Universal gates: implement NOT, AND and OR](assets/lecture-3/universal.svg)
+
+
 A **complete set of logic** is a set of gates that can implement any Boolean function.
 
 - AND, OR and NOT together form a complete set.
@@ -153,6 +159,9 @@ Proof: build NOT, AND and OR using NOR gates only.
 These proofs use idempotency (x · x = x, x + x = x), involution ((x')' = x), and De Morgan's theorem.
 
 ## 5. SOP and NAND Circuits (Slides 14–15)
+
+![SOP: equivalent AND–OR and NAND–NAND circuits](assets/lecture-3/nand-sop.svg)
+
 
 A **Sum-of-Products (SOP)** expression is an OR of product terms.
 
@@ -201,6 +210,9 @@ The last NAND restores the original SOP output. A single-literal term such as E 
 **General rule:** For F = P1 + P2 + ... + Pn, F = (P1' · P2' · ... · Pn')'.
 
 ## 6. POS and NOR Circuits (Slides 16–17)
+
+![POS: equivalent OR–AND and NOR–NOR circuits](assets/lecture-3/nor-pos.svg)
+
 
 A **Product-of-Sums (POS)** expression is an AND of sum terms.
 
@@ -258,6 +270,9 @@ A single-literal factor such as E must be inverted before the final NOR. Slide 1
 The two-level description refers to the main product/sum stage and final combining stage. Input inverters may be needed in addition. These examples assume gates with the required fan-in are available.
 
 ## 7. Programmable Logic Array (PLA) (Slides 19–21)
+
+![PLA: two programmable logic planes](assets/lecture-3/pla.svg)
+
 
 A **Programmable Logic Array (PLA)** is a programmable integrated circuit that implements SOP expressions and supports multiple outputs.
 
@@ -332,6 +347,9 @@ The example circuit implements D with seven selected product terms, E with three
 The table above translates the connections in the slide 21 diagram into Boolean expressions.
 
 ## 8. Read Only Memory (ROM) (Slide 22)
+
+![ROM: fully decoded addresses](assets/lecture-3/rom.svg)
+
 
 ROM is similar to a PLA:
 - A set of inputs called **addresses**.

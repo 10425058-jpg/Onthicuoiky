@@ -99,6 +99,9 @@ Example: a · b + a · b' = a · (b + b') = a.
 
 ## 5. K-map Layouts (Slides 13–19)
 
+![K-map layouts use Gray code](assets/lecture-4/kmap-layouts.svg)
+
+
 Each cell represents one minterm. For n variables, there are 2ⁿ cells. Each cell has n adjacent neighbours.
 
 **Adjacent cells differ in exactly one variable.** Use Gray code, not normal binary order: **00, 01, 11, 10**.
@@ -161,6 +164,9 @@ Some lecture examples use AB as columns and CD as rows. This is equally valid: r
 
 ### 6.1 Grouping Rules
 
+![Valid and invalid K-map groups](assets/lecture-4/grouping.svg)
+
+
 For SOP, group cells containing 1.
 
 - Group size must be a power of two: 1, 2, 4, 8, 16, ...
@@ -193,6 +199,9 @@ In an n-variable map, grouping 2ᵏ cells eliminates k variables and leaves n �
 - OR all selected product terms to form the function.
 
 ### 6.4 Worked Example (Slides 22–24)
+
+![Worked SOP: group m4,m5 and m10,m11,m14,m15](assets/lecture-4/sop-grouping.svg)
+
 
 F(w,x,y,z) = Σm(4,5,10,11,14,15).
 
@@ -246,6 +255,9 @@ Map using the slide's orientation:
 | 10 | 0 | 1 | 1 | 0 |
 
 ## 8. Implicants, Prime Implicants and Essential Prime Implicants (Slides 29–32)
+
+![Prime implicants and essential prime implicants](assets/lecture-4/pi-epi.svg)
+
 
 | Concept | Definition |
 |---|---|
@@ -333,6 +345,9 @@ All four are EPIs. B · D (5,7,13,15) is also a PI but is redundant.
 
 ## 10. Finding a Minimal POS Expression (Slides 38–39)
 
+![POS: group zeros, not ones](assets/lecture-4/pos-zero.svg)
+
+
 For POS, group **0s** (maxterms) instead of 1s.
 
 Method 1 — direct:
@@ -412,6 +427,9 @@ F = A · B · C + B' · C · D' + A · D + B' · C' · D'
 **Minimal SOP: F = A · C + A · D + B' · D'.**
 
 ### Example #3: SOP with Don't-cares (Slides 43–44)
+
+![Don’t-care cells can enlarge groups](assets/lecture-4/dont-care.svg)
+
 
 F = Σm(2,8,10,15) + Σd(0,1,3,7).
 

@@ -63,6 +63,9 @@ Main design objectives:
 
 ### 4.2 Half Adder (HA)
 
+![Half adder: sum and carry](assets/lecture-5/half-adder.svg)
+
+
 A half adder adds two single bits X and Y. It has no carry-in. Its outputs are carry C and sum S.
 
 | X | Y | C | S |
@@ -150,6 +153,9 @@ XOR is associative.
 
 ### 4.6 Full Adder Using Two Half Adders (Slides 12–13)
 
+![Full adder built from two half adders](assets/lecture-5/full-adder.svg)
+
+
 | Block | Inputs | Sum output | Carry output |
 |---|---|---|---|
 | HA1 | X, Y | P = X ⊕ Y | G = X · Y |
@@ -171,6 +177,9 @@ A full adder uses two half adders and one OR gate (2 XOR, 2 AND and 1 OR).
 ## 5. Block-Level Design and Arithmetic Circuits (Slides 14–24)
 
 ### 5.1 Four-bit Parallel Adder (Slides 14–18)
+
+![4-bit ripple-carry adder (bit 1 is LSB)](assets/lecture-5/ripple-adder.svg)
+
 
 Inputs: two 4-bit numbers X4X3X2X1 and Y4Y3Y2Y1, plus initial carry C1.
 
@@ -301,6 +310,9 @@ If all three inputs are stable at time 0 (m = 0):
 
 ### 6.3 Four-bit Ripple-Carry Delay (Slides 27–29)
 
+![Ripple-carry delay with equal gate delay t](assets/lecture-5/delay.svg)
+
+
 All operand bits and C1 are stable at time 0.
 
 | FA stage i | Carry-in stable time | Sum stable time | Carry-out stable time |
@@ -395,6 +407,9 @@ S1 = P1 ⊕ C1; S2 = P2 ⊕ C2; S3 = P3 ⊕ C3; S4 = P4 ⊕ C4.
 All expanded carry equations are two-level SOP expressions in generate signals, propagate signals and the initial carry C1. Each higher carry equation contains more product terms.
 
 ### 8.4 Circuit Implementation (Slide 35)
+
+![Carry look-ahead: calculate carries in parallel](assets/lecture-5/lookahead.svg)
+
 
 ```text
 Xᵢ,Yᵢ → Generate Gᵢ (AND), Propagate Pᵢ (XOR)

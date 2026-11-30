@@ -27,6 +27,9 @@ Advantages of digital circuits:
 
 ## 2. Boolean Algebra and Operators (Slide 7)
 
+![Basic Boolean operators](assets/lecture-2/operators.svg)
+
+
 Boolean Algebra works with two values: True (1) and False (0).
 
 | Operator | Name | Notation | Rule |
@@ -144,6 +147,9 @@ Duality gives two valid theorems from one proof. However, an expression is not n
 
 ### De Morgan's Theorem
 
+![De Morgan’s theorem: equivalent gate forms](assets/lecture-2/de-morgan.svg)
+
+
 To move a NOT through a group, complement each part and swap AND with OR.
 
 - (A + B + … + Z)' = A' · B' · … · Z'
@@ -203,6 +209,9 @@ F1' = (x · y · z')' = x' + y' + z.
 
 ## 10. Standard Forms (Slides 18–20)
 
+![Two-level forms: SOP and POS](assets/lecture-2/sop-pos.svg)
+
+
 Standard forms make Boolean expressions easier to implement as digital circuits.
 
 | Term | Definition | Examples |
@@ -237,6 +246,9 @@ The last expression can be converted to SOP by distribution:
 W · X' · Y + V · X · Z + V · W'.
 
 ## 11. Minterms and Maxterms (Slides 21–22)
+
+![Minterm and maxterm for input 101](assets/lecture-2/minterm-maxterm.svg)
+
 
 ### Definitions
 

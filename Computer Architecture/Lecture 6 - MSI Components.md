@@ -6,6 +6,9 @@
 
 ## 1. Introduction (Slides 4–5)
 
+![Four fundamental MSI components](assets/lecture-6/msi-overview.svg)
+
+
 MSI components provide useful functional blocks for building larger digital circuits.
 
 | Component | Inputs | Outputs | Main function |
@@ -22,6 +25,9 @@ The datapath diagram on slide 4 shows why these blocks matter: a processor uses 
 A decoder converts an n-bit binary code into a selection of up to 2ⁿ output lines. In a full active-high decoder, exactly one output is 1 for each input code.
 
 ### 2.1 Two-to-Four (2×4) Decoder
+
+![2 × 4 decoder: example input XY = 10](assets/lecture-6/decoder-selection.svg)
+
 
 Example: a 2-bit code selects one of four light bulbs.
 
@@ -89,6 +95,9 @@ An encoder reverses the operation of a decoder. A normal encoder assumes exactly
 An encoder has up to 2ⁿ inputs and n outputs. It can be implemented with OR gates.
 
 ### 3.1 Four-to-Two Encoder
+
+![4 : 2 encoder: one-hot input F3 = 1](assets/lecture-6/encoder-selection.svg)
+
 
 | F0 | F1 | F2 | F3 | D1 | D0 |
 |---|---|---|---|---|---|
@@ -182,6 +191,9 @@ For reference, a 2:1 MUX follows the same rule: Y = S' · I0 + S · I1.
 
 ### 5.2 Communication Application (Slide 23)
 
+![MUX and DEMUX share one communication line](assets/lecture-6/mux-demux-link.svg)
+
+
 ```text
 Multiple sources → MUX → Shared communication line → DEMUX → Multiple destinations
                    ↑                                   ↑
@@ -242,6 +254,9 @@ Between rising edges, the previous value is held. X means the data value does no
 
 ### 6.2 Sequential Circuit Example (Slide 28)
 
+![Two-state sequential circuit](assets/lecture-6/state-machine.svg)
+
+
 The diagram uses two XOR gates and a D flip-flop. Output/state A is fed back into the second XOR.
 
 Next-state equation (derived from the circuit):
@@ -267,6 +282,9 @@ State diagram:
 
 ### 7.1 Memory Address Decoding
 
+![4K × 8 memory: upper bits select one chip](assets/lecture-6/memory-decoding.svg)
+
+
 Slide 30 shows four 1K×8 memory chips selected using a 2×4 decoder.
 
 - Each chip: 2¹⁰ = 1024 addresses, each holding 8 bits.
@@ -284,6 +302,9 @@ Slide 30 shows four 1K×8 memory chips selected using a 2×4 decoder.
 | 11 | 3 | 3072–4095 |
 
 ### 7.2 Processor Datapath
+
+![Processor datapath: key MUX selections](assets/lecture-6/datapath-select.svg)
+
 
 The diagrams on slides 4 and 31 preview a processor datapath with PC, instruction memory, registers, sign extension, ALU, data memory and adders.
 
@@ -320,6 +341,9 @@ General: Fᵢ = E · mᵢ.
 Active-low (zero-enable) devices are enabled by 0 rather than 1. Normal outputs are active-high; negated outputs are active-low (the selected output is 0). Enable polarity and output polarity are separate properties.
 
 ### 8.2 Construct a 3×8 Decoder
+
+![Build a 3 × 8 decoder from two 2 × 4 decoders](assets/lecture-6/cascade-decoder.svg)
+
 
 Use two 2×4 decoders with active-high enables and one inverter.
 
@@ -406,6 +430,9 @@ Larger MUXes can be constructed using smaller ones. The placement of selection l
 
 ### 10.1 8:1 MUX — Method 1
 
+![8 : 1 MUX built from smaller MUXes](assets/lecture-6/cascade-mux.svg)
+
+
 Use two 4:1 MUXes and one 2:1 MUX.
 
 ```text
@@ -467,6 +494,9 @@ For three variables, use a 4:1 MUX with A,B as selectors and reserve C for data 
 | 1 | 1 | 1 |
 
 ### Example from Slides 46–48
+
+![Implement Σm(0,1,3,6) using one 4 : 1 MUX](assets/lecture-6/smaller-mux.svg)
+
 
 F(A,B,C) = Σm(0,1,3,6).
 
