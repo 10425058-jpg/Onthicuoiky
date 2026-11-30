@@ -462,6 +462,60 @@ if (number == 0) {
 
 Initialize variables before reading them. Assign a value appropriate to the program's intended behavior.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing the right debugging tool
+
+| Tool / method | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Compiler warnings (-Wall) | Before running; detect common suspicious code | Cannot detect every runtime bug | Catch a format mismatch |
+| Logging | Follow important events or values across normal execution | Avoid excessive output or sensitive data; GDB for detailed interactive inspection | Trace a calculation |
+| GDB | Pause execution, inspect variables, step and find a crash location | Valgrind Memcheck for systematic detection of many runtime memory errors | Find an off-by-one loop |
+| Memcheck | Suspect leaks, invalid memory access, invalid frees or uninitialized data | Not a proof of correctness; use other tests for business logic | Test linked-list cleanup |
+| Helgrind | Suspect thread synchronization errors or races | Not the primary choice for ordinary single-threaded logic | Inspect shared thread state |
+| Callgrind | Identify costly function calls and execution paths | Fix correctness bugs before focusing on performance | Find a costly algorithm |
+| GCC -g | Need source names and line numbers in debugger reports | It does not itself detect or fix bugs | Build a debug executable |
+
+### Choosing GDB commands
+
+| Command | When to use | When not to use / alternative | Practical application |
+|---|---|---|---|
+| run | Start or restart execution under GDB | continue if already paused and you want to resume | Reproduce a bug |
+| quit | Finish debugging | Do not quit if more inspection is required | End session |
+| where | Inspect current call stack | Not a full historical execution trace | Locate caller of crashing function |
+| up / down | Move among active stack frames | Do not confuse with advancing program execution | Inspect caller arguments |
+| list | View relevant source lines | print for actual variable values | Locate loop body |
+| break | Pause at a function or source location | Conditional breakpoint for a rare event inside a loop | break 5 |
+| info breakpoints | Review breakpoint IDs and states | Not needed to execute a step | Find the ID to change |
+| del | Permanently remove a breakpoint | disable if it may be needed again | del 1 |
+| enable / disable | Activate / temporarily deactivate a breakpoint | del if permanently unwanted | Reuse a breakpoint |
+| continue | Resume normal execution until next stop | next or step for detailed execution | Reach another breakpoint |
+| next | Execute a source-level step over calls | step when inspecting the called function | Skip a known library call |
+| step | Enter a called function when possible | next if its internal behavior is irrelevant | Enter printArray |
+| print | Evaluate an expression in the selected context | Do not treat it as a command that advances execution | print i |
+| condition ID expression | Stop only when a condition is true | Unconditional break if every stop matters | condition 1 i == size |
+| condition ID | Remove an existing condition | disable/delete if the breakpoint itself should stop being active | condition 1 |
+| help / apropos | Learn commands or search by keyword | Not a replacement for inspecting program state | help break |
+
+### Choosing Memcheck options and fixes
+
+| Finding / option | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| valgrind ./program | First memory-error scan of a test run | Exercise relevant input paths too; one run cannot cover all code | Run a linked-list test |
+| --leak-check=full | Need allocation traces for leaks | Not required for a basic scan | Find missing free |
+| --show-leak-kinds=all | Inspect every leak category with full leak checking | Still reachable does not automatically mean a leak bug | Review shutdown allocations |
+| --track-origins=yes | Find where uninitialized values came from | May slow execution; not necessary for every run | Find an uninitialized local |
+| Definitely / indirectly lost | Investigate missing ownership / lost reachable subobjects | Do not fix by ignoring the report | Lost list head and its nodes |
+| Possibly lost / still reachable / suppressed | Inspect interior pointers, retained allocations or excluded reports | Do not assume all categories have identical meaning | Review a library allocation |
+| Invalid free / dangling pointer | Check allocation ownership and lifetime | Never free twice or free an interior pointer | Correct node deletion |
+| Invalid read/write / SIGSEGV | Check bounds, pointer validity and object lifetime | Do not assume every invalid access must crash | Fix arr[size] or NULL access |
+| Conditional jump depends on uninitialized value | Initialize or assign data before reading it | Do not merely suppress the warning | Initialize a counter |
+| Heap and error summaries | Review both leaked bytes and detected errors | No leaks does not mean no memory errors | Verify a corrected cleanup path |
+
+**Quick choice:** wrong result → reproduce with logs or GDB; crash → GDB backtrace and memory checks; suspected memory issue → Memcheck; race → Helgrind; slow correct program → profiling.
+
 ## 4. Takeaways — Final Exam Revision (slide 27)
 
 ### 4.1 Logging vs. GDB vs. Valgrind

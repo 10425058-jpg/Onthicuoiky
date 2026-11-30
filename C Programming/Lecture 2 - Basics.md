@@ -637,6 +637,65 @@ void view_books(void) { printf("Viewing all books...\n"); }
 
 The main function defines the program flow; the other functions are initially placeholders. Their detailed implementations can be added later.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing functions and operators
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Function | A task is reusable or has a clear responsibility | Avoid duplicating the same logic in many places | calculate_total() |
+| Return value | Return one result or status | Use output parameters if several caller objects must change | Return an average |
+| void function | Perform an action with no return value | Return status if the caller must know whether it succeeded | Print a menu |
+| Function prototype | Declare a function before its first call | A definition before the call can also provide its declaration | Shared header |
+| Variadic function | Number of arguments varies and a protocol describes them | Prefer fixed parameters when the interface is known; variadic types are not automatically checked | printf-style formatting |
+| +, -, *, / | Numeric calculations | Avoid integer division for fractional results; never divide by zero | Average, total, difference |
+| % | Integer remainder | Not for floating-point operands or a zero divisor | Even/odd check, cyclic index |
+| ++ / -- | Increase or decrease by one | Avoid multiple conflicting changes to the same variable in one expression | Loop counter |
+| && / logical OR / ! | Combine or invert conditions | Do not use bitwise operators for short-circuit logical tests | Validate a range |
+| ==, !=, <, >, <=, >= | Compare values | Do not confuse == with assignment =; compare strings with strcmp | Check a passing score |
+| Bitwise AND / OR | Test or set individual bits | Use logical operators for true/false decisions | flags & mask; flags OR mask |
+| Bitwise XOR / ~ | Toggle selected bits / invert bits | Prefer unsigned types for predictable bit masks | Toggle a setting |
+| << / >> | Shift bits within a valid count | Avoid invalid shifts and signed overflow; not a universal substitute for arithmetic | Pack bit fields |
+| = and compound assignments | Store or update a value | Not a comparison; do not modify read-only objects | total += price |
+| sizeof | Find object/type storage in bytes | Not string length or dynamic array capacity | Copy array bytes |
+| & / * | Get an address / access the pointed-to object | Never dereference an invalid pointer | scanf, output parameter |
+| ?: | Choose between two short value expressions | Use if-else for complex multi-step logic | Choose a display label |
+
+### Choosing control flow
+
+| Statement | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| if / else if / else | Ranges, complex conditions, multiple tests | switch may be clearer for fixed integer choices | Grade classification |
+| switch | Discrete integer, char or enum choices | Cannot directly match strings, floating-point values or ranges | Menu selection |
+| for | Known count or natural initialization/test/update | while may be clearer when no counter is needed | Traverse an array |
+| while | Repeat while a condition is true; may run zero times | do-while if the body must run at least once | Read until EOF |
+| do-while | Run the body once before testing | while if the first execution may need to be skipped | Ask for a menu choice |
+| break | Stop a loop or switch immediately | continue if only the current iteration should be skipped | Stop after finding a match |
+| continue | Skip the rest of the current loop iteration | break if the entire loop should finish | Ignore invalid records |
+
+### Choosing data structures and string tools
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Array | Several same-type values; indexed access | struct for different fields, dynamic memory for changing capacity | Student scores |
+| memcpy | Copy a known number of bytes between non-overlapping valid regions | memmove for overlapping memory; not a string-length calculation | Duplicate an integer array |
+| char array | A mutable string with enough capacity | String literal for fixed text; dynamic allocation for changing capacity | User input |
+| String literal / const char * | Fixed text that should not be modified | Use a writable char array if characters must change | Menu labels |
+| strcmp | Compare string contents | == compares pointer values, not text contents | Login name comparison |
+| strcpy | Copy a null-terminated string to a sufficiently large destination | Do not use with an unknown or too-small destination | Copy a validated name |
+| strlen | Count characters in bytes before the null terminator | Not total buffer capacity; requires a valid terminated string | Check input length |
+| strcat | Append a string when enough destination space remains | Avoid if capacity cannot be guaranteed | Combine first and last name |
+| strtok | Split a writable string using delimiters | Avoid string literals or when the original text must remain unchanged | Parse simple comma-separated fields |
+| memset | Fill a memory region with a repeated byte | Not a general method for assigning arbitrary int values | Clear a char buffer |
+| enum/string lookup | Map named options to readable text or back | Validate unknown strings and enum values instead of blindly indexing | Convert ON/OFF settings |
+| struct | Several related fields must exist together | union if alternatives intentionally share storage | Student with name and age |
+| union | Store one of several alternatives in shared space | struct if all values must exist at once; track the active member | Tagged message payload |
+| Top-down design | Break a large task into smaller functions | Avoid unnecessary layers for a tiny program | Library menu: borrow, return, view |
+
+**Quick choice:** for a fixed menu, use switch; for a range, use if-else; for an array, use for; for repeated input, use while or do-while according to whether the first run is mandatory.
+
 ## 9. Final Exam Takeaways (slide 64)
 
 | Topic | Must remember |

@@ -542,6 +542,50 @@ int main(void) {
 
 The example stores the most recent position after a successful read. The slide uses int for ftell results; long is used here to match its prototype.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing a file format and access mode
+
+| Concept / mode | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Text file | Human-readable or editable data, portable text exchange | Binary format for raw bytes or fixed-size binary records | CSV, report, log |
+| Binary file | Preserve raw bytes or follow a defined binary format | Text when human editing matters; do not assume raw structs are portable | Image bytes, numeric records |
+| r / rb | Read an existing file | Cannot create or write | Load saved data |
+| w / wb | Create a new file or deliberately replace contents | Avoid if old data must be preserved | Export a new report |
+| a / ab | Add new data at the end | Cannot read or update an earlier record in this mode | Append a log entry |
+| r+ / rb+ | Read and edit an existing file without initial truncation | Does not create missing files; follow update-stream rules | Modify a fixed-size record |
+| w+ / wb+ | Create/replace a file and also read it | Avoid when previous contents are needed | Build a temporary data file |
+| a+ / ab+ | Read existing content and append new data | Not for in-place writes to older positions | Read and extend a history |
+| FILE * / fopen / fclose | Represent, open and close a stream | Never use a NULL or closed stream | Load or save a report |
+
+### Choosing I/O and file position functions
+
+| Function | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| fgetc / fputc | Read or write individual characters | fgets/fputs for larger text chunks | Count characters |
+| fgets | Read bounded text, including spaces | fread for fixed-size raw binary records | Read a line from a report |
+| fputs | Write a plain null-terminated string | fprintf for formatted values; add newline explicitly if needed | Write a label |
+| fscanf | Read predictable formatted tokens | Prefer reading and parsing lines for complex input; verify assignment count | Import simple text records |
+| fprintf | Write readable formatted data | fwrite for raw numeric or record bytes | Save a score report |
+| fread | Read raw fixed-size elements or bytes | Do not use incomplete elements; text parsing may require other functions | Load a binary array |
+| fwrite | Store raw bytes from memory | Do not serialize pointer addresses as their pointed-to data | Save an array of numeric values |
+| sizeof | Calculate the actual element/record size | Do not assume a struct has no padding or all machines have identical layouts | fwrite(arr, sizeof arr[0], n, fd) |
+| perror / errno | Report a failure from a function that sets errno | Do not read stale errno after a successful operation | Failed fopen |
+| hexdump -C | Inspect raw bytes and offsets | Not the same as interpreting fields or decoding a file format | Verify binary representation |
+| fseek | Skip or jump to a known position in a seekable stream | Not guaranteed for pipes or arbitrary text byte offsets | Skip every second binary record |
+| SEEK_SET | Offset from start | Use SEEK_CUR for relative movement | Jump to record n |
+| SEEK_CUR | Offset from current position | Use SEEK_SET for an absolute position | Skip one record |
+| SEEK_END | Offset from end when supported | Do not assume every stream supports it | Locate last fixed-size record |
+| ftell | Get current position; check for -1L | Text positions are not necessarily byte counts | Report record offset |
+| rewind | Return to beginning and clear error indicators | Use checked fseek when failure must be detected | Read the file again |
+| feof / ferror | Distinguish EOF and stream errors after reading | Do not process a buffer just because feof is false | Handle a short fread |
+| Fixed-size record | Seek directly using (n - 1) × record size | Formula does not directly work for variable-length text lines | Read student record 5 |
+| Raw struct storage | Controlled format on compatible systems, with no pointer-owned fields | Use explicit serialization for portable files and validate input | Local binary record exercise |
+
+**Quick choice:** readable output → fprintf; bounded text input → fgets; raw records → fread/fwrite; jump to a fixed record → fseek; measure position → ftell. Always check operation results and close the stream.
+
 ## 4. Takeaways — Final Exam Revision (slide 22)
 
 | Topic | Must remember |

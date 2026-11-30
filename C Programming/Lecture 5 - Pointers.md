@@ -562,6 +562,38 @@ argv[4] = world
 
 Even numeric-looking arguments such as "1" and "2" are strings. Convert them explicitly if numerical computation is required. Check argc before accessing a particular argument.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing pointers and related features
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Typed pointer | Access an existing object indirectly, share data, or manage allocated memory | A direct variable is simpler when indirection is unnecessary | Access an age through int * |
+| & (address-of) | A function needs the address of an object | An array name already converts to its first-element pointer in common expressions | scanf("%d", &age) |
+| * (dereference) | Read or change a valid pointed-to object | Never dereference NULL, uninitialized, dangling or out-of-bounds pointers | *p = 40 |
+| Pass by value | Function needs a copy and should not directly change the caller's scalar | Pass a pointer for output or intentional modification | Calculate a square |
+| Pass a pointer (reference-style) | Modify the caller's value or avoid copying a large object | Use const-qualified target access for read-only intent | Swap two integers |
+| Output argument | Return additional information through a caller object | Prefer a simple return value for one ordinary result | Read a number with scanf |
+| Array parameter | Process original array elements and avoid copying them | Pass length separately; do not use sizeof(parameter) to infer length | double_array(array, size) |
+| Array object vs. pointer | Fixed collection vs. variable holding an address | Do not assign array objects or assume pointer contains length | Store scores vs. traverse scores |
+| Pointer arithmetic | Move between elements of the same array | Do not move outside the array except one-past; do not dereference one-past | Iterate a buffer |
+| sizeof | Measure an actual array or pointer object | Cannot tell the size of an allocation from its pointer alone | sizeof(array) / sizeof(array[0]) |
+| Pointer assignment | Make two pointers refer to the same target | Use memcpy for a separate non-overlapping array copy | Share a buffer |
+| memcpy | Copy bytes into independent valid storage | Not for overlapping regions or a deep copy of pointer-owned data | Duplicate scores |
+| char array | Writable local string with known size | Literal pointer for fixed messages | Edit a name |
+| const char * to literal | Reference a fixed string without writing to it | Use a writable array or allocated copy if text must change | Error message |
+| strdup | Make an owned string copy that can outlive the original scope | Avoid allocation for fixed literals; check availability and free the copy | Store a copied username |
+| . / -> | Access a struct object / a struct through a pointer | Do not use -> on an ordinary struct or . directly on a pointer | person.age vs. p->age |
+| Function pointer | Select a compatible function at runtime | Direct call when the operation is already fixed | Menu action, callback |
+| NULL | Mark absence of a target or allocation failure | Non-NULL does not prove pointer validity | Empty linked-list head |
+| Double pointer | Modify the caller's pointer itself or access an array of pointers | Single pointer is enough to modify an existing pointed-to int | allocate(&p), change list head |
+| Array of string pointers | Store several independent string references | Use a 2D char array for fixed-size writable rows; it is not char ** | Command names |
+| argc / argv | Receive command-line options | Use interactive input when values must be entered after startup; check argc first | ./program input.txt |
+
+**Quick choice:** if a function changes an int, pass int *. If it changes an int * itself, pass int ** or return a new pointer. If no change is needed, prefer a value or an appropriately const-qualified pointer.
+
 ## 11. Takeaways — Final Exam Revision (slide 44)
 
 | Topic | Must remember |

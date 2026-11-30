@@ -388,6 +388,58 @@ int main(void) {
 | Eclipse | Ctrl+Shift+F | Ctrl+Shift+F | Command+Shift+F |
 | VS Code | Shift+Alt+F | Ctrl+Shift+I | Shift+Option+F |
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing data types and declarations
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| char | One character | Use a string for multiple characters | Menu choice, grade letter |
+| unsigned char | Raw byte data or small nonnegative integers | Use int for normal arithmetic; do not assume 8 bits on every system | Reading binary bytes |
+| short / unsigned short | Compact integer storage when the range is enough | Use int if saving space is not important | Large arrays of small measurements |
+| int | Whole numbers within its range | Use a wider type if values can exceed the range | Scores, counters, menu options |
+| unsigned int | Bit masks or deliberately unsigned arithmetic | Avoid for values that may be negative; beware of wraparound | Device flags |
+| long / unsigned long | Integers needing the supported wider range | Check actual limits; use fixed-width types when an exact width matters | Large counters |
+| float | Fractional data with moderate precision and limited memory | Use double if more precision is needed | Large arrays of sensor readings |
+| double | General fractional calculations | Do not expect exact decimal currency arithmetic | Averages, scientific calculations |
+| enum | A small set of named integer options | Use a number for unrestricted values; enum alone does not validate input | Day of week, game state |
+| typedef | A short, meaningful name for a type | Do not use aliases that hide important type information | Person, byte, Node |
+| void | A function has no returned value | Use a return type when a result or status is needed | display_menu() |
+| void * | Generic object-memory interface | Use a typed pointer to access a specific value | malloc() result |
+| Array / struct / union / pointer | Sequence / grouped fields / alternative fields / indirect access, respectively | Choose according to the data shape; do not treat them as interchangeable | Scores / student / tagged value / dynamic buffer |
+| Local variable | Data belongs to one function or block | Do not use a global for short-lived local data | Loop index, temporary total |
+| Global variable | State must be shared across functions | Prefer parameters or module-private state when possible | Shared application configuration |
+| Initialization | A variable needs a known starting value | Never read an uninitialized automatic local variable | int total = 0; |
+| Assignment | Update an existing object | Do not assign to a const object or array object | score = score + 1; |
+| Shadowing | An inner name intentionally has a different meaning | Avoid accidental shadowing of important variables | Separate block-local temporary |
+| const | A typed value should not be changed through its name | Not always an integer constant expression in C | const double tax_rate = 0.1; |
+| #define | Preprocessor constant or conditional build setting | Prefer a typed constant for ordinary read-only values when suitable | #define MAX 80 |
+| enum constants | Named integral choices or integer compile-time constants | Not for floating-point constants | enum { RED, GREEN }; |
+| sizeof | Find storage size in bytes | Not the length of a string or heap allocation | Allocate arrays correctly |
+| Explicit cast | A deliberate conversion is needed | Do not use casts merely to silence warnings | (double)sum / count |
+| Implicit conversion | Compatible types combine naturally | Check narrowing, sign changes and lost fractions | Adding int to double |
+| ASCII / format specifiers | Represent and print values correctly | Do not assume ASCII codes on every system or mismatch the format and type | Print a character with %c |
+
+### Choosing build tools and programming approaches
+
+| Concept | When to use | When not to use / alternative | Practical application |
+|---|---|---|---|
+| C / procedural programming | Efficient systems or structured programs with explicit memory control | A domain-specific language may be simpler for a specialized task | Embedded firmware, command-line tools |
+| General-purpose vs. DSL | Broad software vs. a focused domain | Do not force a general-purpose solution if a suitable DSL solves the task more directly | C application vs. SQL query |
+| High-level vs. assembly | High-level for maintainability; assembly for special CPU-level needs | Avoid assembly for ordinary portable logic | Hardware-specific routine |
+| AOT / interpretation / JIT | Prebuilt executable / flexible execution / runtime compilation, depending on implementation | These are execution strategies, not switches every language supports | GCC C program vs. a script or VM |
+| gcc -o | Name the executable | Use -c when only an object file is needed | Build hello |
+| gcc -E | Inspect macro expansion and included headers | Not for running the program | Diagnose a preprocessor issue |
+| gcc -S | Inspect generated assembly | Not needed for a normal build | Study CPU instructions |
+| gcc -c | Compile a source module without linking | Link the object files before running | Build person.o |
+| -save-temps | Keep intermediate build files for study | Avoid unnecessary generated files for routine builds | Examine .i and .s |
+| -Wall | Detect many common mistakes during compilation | Warnings do not prove a program is correct | Catch suspicious source code |
+| Code style / DRY / modules | Keep code readable and reusable | Avoid cryptic names and unnecessary duplication | Shared calculation function |
+
+**Quick choice:** use int for a normal counter, double for an average, enum for fixed choices, and const for a typed read-only value. Match each type to its range, precision and purpose.
+
 ## 8. Final Exam Takeaways (slide 46)
 
 | Topic | Must remember |

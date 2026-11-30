@@ -532,6 +532,39 @@ static void helper(void) {
 
 **Important distinction:** scope means where a name is visible, lifetime means how long an object exists, and linkage determines whether declarations refer to the same entity across scopes or files. File-scope ordinary globals also have static storage duration; static at file scope mainly restricts linkage.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing modular programming techniques
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Monolithic source | Very small learning example with one responsibility | Split growing or reusable logic into modules | Hello World |
+| Modular source | Program has separate responsibilities or reusable code | Avoid excessive tiny modules without a clear purpose | Person and Job modules |
+| #include <...> | Include standard or configured system headers | Use project-header syntax for local headers | stdio.h |
+| #include "..." | Include a project header | Do not include ordinary .c files to share implementations | person.h |
+| #define constant | Need a preprocessor constant or a macro for a build | Prefer const for a typed read-only value where suitable | MAX_STR |
+| #ifdef / #ifndef / #else / #endif | Include or exclude code at build time based on macro definition | Use if-else when the choice must happen at runtime | Debug-only messages, header guards |
+| GCC -D | Set a macro from the build command | Not for changing a setting in an already compiled program | gcc -DDEBUG main.c |
+| Function-like macro | Conditional code or simple preprocessor expansion | Prefer a function for type checking or arguments with side effects | debug(msg) |
+| Header (.h) | Share declarations, types, macros and public API | Do not put ordinary external function or global definitions here | person.h |
+| Source (.c) | Store implementation and single definitions | Do not duplicate the same external definition in multiple source files | person.c |
+| Header guard | Prevent repeated header contents in a translation unit | It does not solve duplicate external definitions across modules | PERSON_H |
+| extern | Refer to an object defined in another translation unit | Prefer function parameters or an API instead of unnecessary global state; cannot expose another file's static object | Shared company array |
+| static local | Keep state across function calls | Ordinary local for a fresh value each call; avoid shared state if reentrancy is needed | Call counter |
+| static global | Keep a variable private to one module | Use an external declaration only when sharing is intended | Internal cache |
+| static function | Restrict a helper function to its translation unit | Use a public declaration if other modules must call it by name | Internal validation helper |
+| gcc -c | Compile modules individually | Use a link command before executing | Generate person.o |
+| Link object files | Combine implementations into one executable | Do not expect a declaration alone to provide the missing definition | gcc main.o person.o -o main |
+| gcc *.c | Small project with all relevant sources in one directory | Explicit file lists or Makefile for larger projects or multiple executables | Build a small exercise |
+| Makefile / make | Repeated builds and dependency management | A single command may be enough for a one-file exercise | Build/run/clean project |
+| Target / dependency / recipe | Describe output/task, required inputs and commands | List actual header dependencies for reliable incremental builds | Rebuild person.o when person.h changes |
+| CFLAGS / -Wall | Share compiler flags across commands | Do not repeat the same settings manually | Consistent warnings |
+| make run / make clean | Run a built executable / remove generated files | Avoid cleaning source files or treating clean as a normal build step | Local testing and cleanup |
+
+**Quick choice:** public interface in .h, implementation in .c, header guards in every shared header, static for private names, extern only for deliberately shared objects, Makefile for repeatable builds.
+
 ## 6. Takeaways — Final Exam Revision (slide 30)
 
 | Topic | Must remember |

@@ -646,6 +646,50 @@ Save next before freeing current, because reading current->next after free is in
 
 Additional exam aid (derived from the algorithms): push and insert_after given a valid previous node take O(1); append without a tail pointer, traversal, deletion by value and clearing take O(n) time in the worst case.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing storage and allocation methods
+
+| Concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Text segment | Understand where program instructions typically reside | Not writable application data storage | Explain a process memory map |
+| Rodata | Understand typical storage of string literals/read-only data | Do not modify a literal; exact placement is implementation-dependent | Fixed error messages |
+| Initialized data / BSS | Understand static-duration objects with explicit / default initialization | Do not use globals only to avoid passing parameters | Global settings, static counter |
+| Stack / automatic local | Small temporary objects whose lifetime is limited to a block | Use dynamic allocation for large or changing data that must survive the block | Local counter, small temporary array |
+| Heap / allocated storage | Runtime-sized objects or data with a longer controlled lifetime | Prefer local storage if it is enough; heap ownership must be managed | Dynamic records |
+| malloc | Allocate bytes when you will initialize them yourself | calloc for zeroed bytes; avoid if automatic storage suffices | Array of n scores |
+| calloc | Allocate an array with all bytes initially zero | malloc if you will immediately initialize all bytes; zero bits are not a universal null pointer or floating-zero representation | Integer counters |
+| realloc | Resize an existing allocated block | Do not pass stack storage; use a temporary pointer to handle failure | Grow a dynamic array |
+| free | Release a valid allocation once it is no longer needed | Never free local storage, an interior pointer or an already freed block | Release an array or node |
+| strdup | Allocate an independent copy of a string | Use a literal or local array if no owned copy is needed; check support | Store a person's name |
+| Double-pointer allocation | A function must change the caller's pointer | A returned pointer is often simpler for a single allocation | allocate(&ptr) |
+| Return allocated pointer | Return one newly allocated object to the caller | Never return the address of an ordinary local object | create_node() |
+| Pointer checks / ownership | Before dereferencing allocated storage, and when transferring responsibility | Do not assume non-NULL pointers are always valid; keep track of aliases | Clean up on failure |
+| Allocation size | Use element count and sizeof(element), checking overflow when sizes come from input | Do not allocate sizeof(pointer) for the entire pointed-to object | n * sizeof *ptr |
+
+**Quick choice:** small temporary data → local object; runtime-sized data → malloc/calloc; changing capacity → realloc; release owned memory → free. malloc and calloc both provide contiguous blocks; calloc zeros the bytes. Do not assume one is always faster.
+
+### Choosing linked-list operations
+
+| Concept / operation | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| Array / dynamic array | Frequent indexed access, compact storage and traversal | Linked list if insertions at known nodes dominate and random indexing is not needed | Scores by index |
+| Singly linked list | Dynamic sequence with forward traversal and efficient insertion at a known position | Array for frequent random access | Stack of tasks |
+| Doubly linked list | Traverse both ways or remove a known node using its previous link | Singly linked list if backward links are unnecessary | Previous/next navigation |
+| Node / head = NULL | Represent data and links; initialize an empty list | Do not dereference an empty head | Start a task list |
+| create_node | Allocate and initialize a new independent node | Do not link a failed allocation | New task |
+| push | Insert at the beginning in O(1) | append if insertion order must be preserved | Stack / most recent item first |
+| append | Insert at the end | push if order does not matter; a maintained tail can avoid repeated traversal | Queue-like insertion |
+| insert_after | Insert after a known existing node in O(1) | Validate the predecessor; locating it can take O(n) | Insert a task after a selected one |
+| print_list / traversal | Visit nodes in order until NULL | Not for direct access by index; avoid cycles unless intentionally supported | Display all tasks |
+| delete_node | Find and remove the first matching value | Handle missing keys and duplicates deliberately; never use freed nodes | Remove completed task |
+| clear_list | Release every node when the list is no longer needed | Save next before freeing current; do not leave head pointing to freed storage | Reset or exit |
+| Node **head_ref | Change the original head inside a list function | Node * is enough for read-only traversal or changing an existing node's fields | push(&head, node) |
+
+**Selection example:** use a dynamic array for an indexed grade book and a linked list for a growing sequence of jobs where insertion/removal is mainly at the head or a known node. A linked list is not automatically faster than an array.
+
 ## 5. Takeaways — Final Exam Revision (slide 52)
 
 | Topic | Must remember |

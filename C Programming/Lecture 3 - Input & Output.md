@@ -530,6 +530,52 @@ while ((ch = fgetc(fd)) != EOF)
 
 The key rule: check whether the read succeeded, then process the data.
 
+## Practical Usage Guide — When to Use / When Not to Use
+
+> Supplementary practical guidance (not a verbatim part of the original slides). Use this section together with the definitions, syntax, examples and common mistakes above.
+
+### Choosing input and output functions
+
+| Function / concept | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| stdin / stdout / stderr | Input / normal output / diagnostic output | Do not mix errors into ordinary output when they need separate handling | CLI tool with redirected output |
+| printf | Print formatted values to stdout | Use fprintf for another stream; snprintf for a buffer | Display a score |
+| scanf | Read simple formatted tokens with known types | Prefer line input for spaces, invalid input recovery or strict validation | Read two integers |
+| %d / %i | Decimal integer / automatically detected input base | Do not use %i if leading zeros must always mean decimal | Menu number |
+| %s | Read one whitespace-separated word with a width limit | Use fgets for a full name with spaces | Username |
+| %c | Read exactly one character, including whitespace | Add leading space in format if whitespace should be skipped | Single-character choice |
+| %f / %lf | scanf into float / double respectively | Never mismatch the pointer type; printf has different rules | Read a decimal value |
+| getchar | Read one character or process a stream character by character | fgets for complete lines | Character counter |
+| putchar | Write a single character | puts or printf for a whole message | Print a separator |
+| gets | Historical recognition only | Never use it; removed from C11 | Identify an unsafe legacy program |
+| puts | Print a plain string plus newline | printf or fputs if no automatic newline is wanted | Display a menu message |
+| fgets | Bounded input including spaces | getline if a complete line of unknown length is needed and supported | Read a name or command |
+| getline | Read a full line into a dynamically sized buffer on supported systems | fgets for fixed buffers or strict ISO C portability | Read long text lines |
+| scanf scanset | Read characters matching a simple character set with a width limit | fgets for empty lines or easier newline handling | Read text up to newline |
+| sprintf | Format into a buffer only when capacity is proven | Prefer snprintf when the output length may vary | Legacy fixed-format message |
+| snprintf | Format into a buffer with a size limit | Check the return for truncation; use printf for direct output | Build a status message |
+| atoi | Simple conversion when valid input and range are guaranteed | strtol for untrusted input, error and range checks | Convert a known numeric string |
+| tolower / strlen / strcspn | Normalize a character / measure a string / find newline | Do not assume arbitrary bytes are valid char arguments to ctype; do not remove the final byte blindly | Process q/Q or strip a newline |
+| EOF / scanf return | Detect successful conversions or end/error | Do not treat 0 as EOF or use unassigned results | Avoid infinite invalid-input loops |
+| Input buffer | Account for unread characters after token input | Do not assume each scanf reads a complete line | Mix menu choices and line input carefully |
+
+### Choosing file operations
+
+| Function / mode | When to use | When not to use / better choice | Practical application |
+|---|---|---|---|
+| fopen / fclose | Open a stream and release it when done | Never use a failed fopen result or a closed stream | Open a report |
+| r / r+ | Read existing file / update existing file | Not for creating a missing file | View or edit saved records |
+| w / w+ | Create or replace a file / also read it | Avoid if existing content must survive | Generate a fresh report |
+| a / a+ | Append new content / also read existing content | Not for editing arbitrary earlier bytes | Activity log |
+| Binary modes (b) | Preserve raw bytes | Text mode for normal text when platform translation is desired | Save numeric records |
+| fgetc / fputc | Process one character at a time | fgets or fputs for groups of characters | Copy a small text stream |
+| fgets / fputs | Read bounded text / write a plain string | fscanf/fprintf for formatted records; fputs adds no newline | Copy lines of a text file |
+| fscanf / fprintf | Read or write known formatted text | Prefer line parsing for irregular input | Student name and age |
+| feof / ferror | Diagnose end-of-file vs. read failure after a read attempt | Do not use while (!feof(fd)) as the main read loop | End a file-import operation |
+| exit / EXIT_FAILURE / EXIT_SUCCESS | Report program termination status | Return from a helper rather than terminating the entire program if the caller can recover | Report an unrecoverable open error |
+
+**Quick choice:** use scanf for simple tokens, fgets for normal user-entered lines, getline for unknown-length lines on supported systems, and snprintf for bounded formatted strings.
+
 ## 5. Takeaways — Final Exam Revision (slide 36)
 
 | Topic | Must remember |
