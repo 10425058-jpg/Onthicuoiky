@@ -6,9 +6,9 @@
 
 | Level | Questions | Focus |
 |---|---:|---|
-| Easy | 15 | Recall and single instructions |
-| Medium | 15 | Short translation, calculation and tracing |
-| Hard | 20 | Multi-step code, arrays, control flow, debugging and performance |
+| Easy | 15 | Numerical calculations and short instruction traces |
+| Medium | 15 | C–MIPS translation with numerical inputs, calculation and tracing |
+| Hard | 20 | Multi-step numerical traces, arrays, control flow, debugging and CPI |
 | Total | 50 | Lectures 8–9 |
 
 ## Instructions
@@ -17,37 +17,43 @@
 - Arrays contain 4-byte words unless otherwise stated. Treat all given comparison operands as signed integers where slt/slti is used.
 - Use the register mappings given in each question. A label is not a machine instruction. Count all executed real instructions, including the final not-taken branch; expand pseudo-instructions when counting.
 - All exercises are newly written practice based on the lecture topics, not copies of an official exam. Some questions combine multiple methods. Alternative equivalent code is acceptable.
-- Try all questions before opening the answer key. For hard programming questions, write code and trace an example by hand.
+- All 50 questions are written-response computational exercises. Show calculations, register changes, memory addresses, or code with numerical results as requested. No definition-only or multiple-choice questions. Try all questions before opening the answer key.
 
 ## Part A — Easy (15 questions)
 
-### E01 — L8 · ISA
+### E01 — L8 · Addition trace
 
-What does ISA stand for? What is its main role?
-
----
-
-### E02 — L8 · Translation
-
-Put these in the correct order: machine code, high-level code, assembly code. Name the two translation tools.
+Initially `$s1 = 24` and `$s2 = -9`. Execute `add $t0, $s1, $s2`. Calculate the final decimal values in `$t0`, `$s1` and `$s2`.
 
 ---
 
-### E03 — L8 · Execution
+### E02 — L8 · Arithmetic sequence
 
-Name the three main stages of the instruction execution cycle. What happens in each?
+Trace the following code and show the value written by each instruction.
+
+```asm
+addi $t0, $zero, 12
+addi $t1, $zero, 5
+sub  $t2, $t0, $t1
+```
 
 ---
 
-### E04 — L8 · Registers
+### E03 — L8 · Logical right shift
 
-How many general-purpose registers are there in the MIPS model used in class? How many bits are in one register and one word?
+Initially `$t1 = 0x00000058`. Execute `srl $t0, $t1, 3`. Calculate `$t0` in hexadecimal and decimal.
 
 ---
 
-### E05 — L8 · Registers
+### E04 — L8 · Address space calculation
 
-Give the main purpose of `$zero`, `$t0`, `$s0`, `$a0` and `$ra`.
+A byte-addressable memory has 10-bit addresses. Calculate (a) its number of byte locations, (b) its highest byte address and (c) the number of complete 4-byte words.
+
+---
+
+### E05 — L8 · AND immediate
+
+Initially `$s0 = 0x000000B7`. Execute `andi $t0, $s0, 0x000F`. Calculate the final value in `$t0` in hexadecimal and decimal.
 
 ---
 
@@ -63,15 +69,15 @@ If `$s1 = 8` and `$s2 = 15`, find `$t0` after `sub $t0, $s1, $s2`.
 
 ---
 
-### E08 — L8 · Immediate
+### E08 — L8 · Immediate arithmetic
 
-Translate `a = a + 9;` into one MIPS instruction. a → `$s0`.
+Translate `a = a + 9;` into one MIPS instruction, with a → `$s0`. Given initial a = −4, calculate the final value.
 
 ---
 
-### E09 — L8 · Copy
+### E09 — L8 · Register copy and arithmetic
 
-Copy `$s1` into `$s0` using `add` and `$zero`. Then give the equivalent pseudo-instruction.
+Initially `$s1 = -18` and `$s0 = 7`. Copy `$s1` to `$s0` using `add` and `$zero`, then add 6 to `$s0` using `addi`. Calculate `$s0` after each instruction.
 
 ---
 
@@ -93,9 +99,9 @@ Given `$s0 = 1000`, what address does `lw $t0, 12($s0)` read? How many bytes are
 
 ---
 
-### E13 — L9 · Store
+### E13 — L9 · Store word
 
-Given `$s3 = 2000`, what does `sw $t2, 8($s3)` do?
+Initially `$s3 = 2000`, `$t2 = 37`, and the word at address 2008 contains 11. Execute `sw $t2, 8($s3)`. Calculate the effective address, the four byte addresses written and the new word value.
 
 ---
 
@@ -105,9 +111,17 @@ Which of these byte addresses are valid starting addresses for aligned words: 10
 
 ---
 
-### E15 — L9 · Branch
+### E15 — L9 · Branch trace
 
-Given `$t0 = 5`, `$t1 = 5`, decide whether `beq $t0, $t1, L` and `bne $t0, $t1, L` are taken. Consider each separately.
+Trace the code. Find the final values of `$t0` and `$t2` and the number of executed instructions.
+
+```asm
+    addi $t0, $zero, 5
+    addi $t2, $zero, 10
+    beq  $t0, $t0, L
+    addi $t2, $t2, 7
+L:  addi $t2, $t2, 3
+```
 
 ## Part B — Medium (15 questions)
 
@@ -115,17 +129,21 @@ Given `$t0 = 5`, `$t1 = 5`, decide whether `beq $t0, $t1, L` and `bne $t0, $t1, 
 
 Translate `z = (a + b) - c;` using a,b,c,z → `$s0,$s1,$s2,$s3`. Use a temporary register.
 
+For a=8, b=5, c=6, calculate each written register and the final z.
+
 ---
 
 ### M02 — L8 · Complex expression
 
 Translate `f = (a - b) + (c - d);` using f,a,b,c,d → `$s0,$s1,$s2,$s3,$s4`.
 
+For a=12, b=5, c=8, d=3, calculate both temporary results and final f.
+
 ---
 
-### M03 — L8 · Immediate range
+### M03 — L8 · Signed immediate calculation
 
-Which constants can be used directly as the signed immediate of one `addi`: −32769, −32768, −1, 0, 32767, 32768? Explain.
+Initially `$s0 = 40000`. For each constant −32769, −32768, 32767 and 32768, determine whether `addi $t0, $s0, constant` is valid as one real instruction. For each valid instruction calculate `$t0`.
 
 ---
 
@@ -163,11 +181,15 @@ A byte-addressable memory uses 12-bit addresses. How many byte addresses and ali
 
 Translate `A[5] = h - A[2];` with h → `$s2`, base A → `$s3`, word elements.
 
+Given A=[4,8,12,16,20,24], h=30 and base A=1000, calculate both effective addresses and the final array.
+
 ---
 
 ### M10 — L9 · Variable array index
 
 Translate `x = A[i];` with x → `$s0`, i → `$s1`, base A → `$s2`. A is a word array.
+
+Given base A=2000, i=3 and A=[8,11,14,17,20], calculate the byte offset, effective address and x.
 
 ---
 
@@ -175,17 +197,23 @@ Translate `x = A[i];` with x → `$s0`, i → `$s1`, base A → `$s2`. A is a wo
 
 Translate `if (i != j) f = g + h;` with f,g,h,i,j → `$s0,$s1,$s2,$s3,$s4`. Use the inverted condition to skip the body.
 
+Given f=100, g=14 and h=9, calculate final f and executed instruction count separately for (i,j)=(2,3) and (2,2).
+
 ---
 
 ### M12 — L9 · If-else
 
 Translate `if (a == b) x = 10; else x = 20;` with a,b,x → `$s0,$s1,$s2`.
 
+Trace the result and dynamic instruction count for (a,b)=(4,4) and (4,7).
+
 ---
 
 ### M13 — L9 · Inequality
 
 Implement `if (a < b) goto L;` using exactly two real instructions. a,b → `$s0,$s1`. Do not use `blt`.
+
+Calculate the temporary register value and whether the branch is taken for (a,b)=(−2,5) and (a,b)=(7,3).
 
 ---
 
@@ -212,6 +240,8 @@ L:  addi $t1, $t1, 2
 ### H01 — L8 · Expression decomposition
 
 Translate `z = (a + b) - (c - d) + e;` with a,b,c,d,e,z → `$s0,$s1,$s2,$s3,$s4,$s5`. Use only add/sub and at most two temporary registers. Count real instructions.
+
+For a=10, b=4, c=9, d=2 and e=3, trace each arithmetic result.
 
 ---
 
@@ -252,11 +282,15 @@ Load `0xA5C37E19` into `$t0` using two real instructions. Invert all 32 bits int
 
 A word array A starts at byte address 4096 and has 16 elements. `$s0` holds its base. (a) Find the addresses of A[3], A[15], and one-past-end. (b) Is `lw $t0, 14($s0)` aligned? (c) Write instructions to load A[i] for i in `$s1`, then store it in A[i+1]. Assume 0 ≤ i < 15.
 
+For part (c), use i=4 and A[4]=−11. Calculate both effective addresses and the new value of A[5].
+
 ---
 
 ### H07 — L9 · Arrays and arithmetic
 
 Translate `A[i] = A[j] + A[i+1];` with base A,i,j → `$s0,$s1,$s2`. Use word addressing and keep the base and index registers unchanged.
+
+For base A=1000, A=[4,9,2,6,3], i=1 and j=3, calculate each effective address and the final array.
 
 ---
 
@@ -279,11 +313,15 @@ if (a < b) {
 }
 ```
 
+Trace x and the number of executed instructions for (a,b,c)=(2,4,4), (2,5,3) and (7,3,1).
+
 ---
 
 ### H10 — L9 · Compound condition
 
 Translate `if (a < b && c != d) x = x + 5;` with a,b,c,d,x → `$s0,$s1,$s2,$s3,$s4`. Use short-circuit control flow, no pseudo-branches.
+
+With initial x=10, trace the final x and instruction count for (a,b,c,d)=(1,3,4,5), (1,3,4,4) and (3,1,4,5).
 
 ---
 
@@ -359,6 +397,8 @@ L:  slti $t2, $t0, 4
 End:
 ```
 
+After correcting the code, trace the sum after every load/add for A=[4,7,−2,3] at base address 3000. Give all four load addresses and the final sum.
+
 ---
 
 ### H18 — L9 · Instruction count and CPI
@@ -393,9 +433,45 @@ End:
 
 ---
 
-### H20 — L9 · Compare two implementations
+### H20 — L9 · Compare instruction counts and CPI
 
-Compare the exact H12 (index) and H13 (pointer) solutions in the answer key for an eight-element array with Z zero values. (a) Derive each dynamic instruction count in terms of Z. (b) Evaluate for Z=4. (c) Explain why the pointer version uses fewer instructions. Count real instructions and all condition checks.
+Two programs count zeros in an eight-element word array. Base address is in $s0; result is in $s1. Assume there are Z zeros.
+
+**Program A: index method**
+
+```asm
+    addi $s1, $zero, 0
+    addi $t0, $zero, 0
+L:  slti $t1, $t0, 8
+    beq  $t1, $zero, End
+    sll  $t2, $t0, 2
+    add  $t2, $s0, $t2
+    lw   $t3, 0($t2)
+    bne  $t3, $zero, Skip
+    addi $s1, $s1, 1
+Skip:
+    addi $t0, $t0, 1
+    j L
+End:
+```
+
+**Program B: pointer method**
+
+```asm
+    addi $s1, $zero, 0
+    add  $t0, $s0, $zero
+    addi $t1, $s0, 32
+L:  beq  $t0, $t1, End
+    lw   $t2, 0($t0)
+    bne  $t2, $zero, Skip
+    addi $s1, $s1, 1
+Skip:
+    addi $t0, $t0, 4
+    j L
+End:
+```
+
+(a) Derive each dynamic instruction count in terms of Z. (b) Calculate both counts for Z=4 and the percentage reduction in instruction count. (c) For Z=4, if all instructions have CPI=1 except lw (CPI=3) and beq/bne/j (CPI=2), calculate each program's total cycles and average CPI.
 
 ---
 
@@ -406,23 +482,23 @@ Compare the exact H12 (index) and H13 (pointer) solutions in the answer key for 
 
 ### E01
 
-Instruction Set Architecture; it is the interface between hardware and low-level software.
+$t0 = 24 + (−9) = 15. The source registers remain $s1=24 and $s2=−9.
 
 ### E02
 
-High-level code → compiler → assembly code → assembler → machine code.
+$t0=12; $t1=5; $t2=12−5=7.
 
 ### E03
 
-Fetch: get instruction from memory. Decode: interpret it. Execute: get operands, perform the operation and store the result.
+0x58 = 88. 88 ÷ 8 = 11. `$t0 = 0x0000000B`.
 
 ### E04
 
-32 registers; 32 bits per register and per word (4 bytes).
+(a) 2^10=1024 bytes. (b) 1024−1=1023. (c) 1024/4=256 words.
 
 ### E05
 
-Constant zero; temporary value; saved/program variable; function argument; return address, respectively.
+0xB7 AND 0x0F = 0x07. `$t0=0x00000007` = 7.
 
 ### E06
 
@@ -434,11 +510,15 @@ Constant zero; temporary value; saved/program variable; function argument; retur
 
 ### E08
 
-`addi $s0, $s0, 9`
+`addi $s0, $s0, 9`; −4 + 9 = 5.
 
 ### E09
 
-`add $s0, $s1, $zero`; `move $s0, $s1`.
+```asm
+add  $s0, $s1, $zero
+addi $s0, $s0, 6
+```
+After copy: −18. After addition: −12.
 
 ### E10
 
@@ -454,7 +534,7 @@ Constant zero; temporary value; saved/program variable; function argument; retur
 
 ### E13
 
-Stores the word in `$t2` at byte addresses 2008–2011.
+2000+8=2008; addresses 2008–2011; the word changes from 11 to 37.
 
 ### E14
 
@@ -462,7 +542,7 @@ Stores the word in `$t2` at byte addresses 2008–2011.
 
 ### E15
 
-beq: taken; bne: not taken.
+The branch is taken, so the +7 instruction is skipped. `$t0=5`, `$t2=13`; 4 instructions executed.
 
 </details>
 
@@ -476,6 +556,8 @@ add $t0, $s0, $s1
 sub $s3, $t0, $s2
 ```
 
+Trace: $t0=8+5=13; $s3=13−6=7.
+
 ### M02
 
 ```asm
@@ -484,9 +566,11 @@ sub $t1, $s3, $s4
 add $s0, $t0, $t1
 ```
 
+$t0=7; $t1=5; $s0=12.
+
 ### M03
 
-−32768, −1, 0, 32767; signed 16-bit range is −2^15 to 2^15−1.
+Signed 16-bit range: −32768 to 32767. −32769 and 32768 are invalid as single addi immediates. For −32768: 40000−32768=7232. For 32767: 40000+32767=72767.
 
 ### M04
 
@@ -516,6 +600,8 @@ sub $t0, $s2, $t0
 sw  $t0, 20($s3)
 ```
 
+Load address=1008; store address=1020; result=30−12=18; A=[4,8,12,16,20,18].
+
 ### M10
 
 ```asm
@@ -524,6 +610,8 @@ add $t0, $s2, $t0
 lw  $s0, 0($t0)
 ```
 
+Offset=12; address=2012; x=17.
+
 ### M11
 
 ```asm
@@ -531,6 +619,8 @@ lw  $s0, 0($t0)
     add $s0, $s1, $s2
 Exit:
 ```
+
+(2,3): f=23; 2 instructions. (2,2): f=100; 1 instruction.
 
 ### M12
 
@@ -543,12 +633,16 @@ Else:
 Exit:
 ```
 
+(4,4): x=10, 3 instructions (bne, addi, j). (4,7): x=20, 2 instructions (bne, addi).
+
 ### M13
 
 ```asm
 slt $t0, $s0, $s1
 bne $t0, $zero, L
 ```
+
+(−2,5): $t0=1, taken. (7,3): $t0=0, not taken.
 
 ### M14
 
@@ -575,6 +669,8 @@ sub $t0, $t0, $t1
 add $s5, $t0, $s4
 ```
 4 instructions.
+
+First $t0=14; $t1=7; updated $t0=7; z=10.
 
 ### H02
 
@@ -615,6 +711,8 @@ lw  $t1, 0($t0)
 sw  $t1, 4($t0)
 ```
 
+Offset=16; load address=4112; store address=4116; A[5]=−11.
+
 ### H07
 
 ```asm
@@ -627,6 +725,8 @@ lw  $t3, 4($t0)
 add $t2, $t2, $t3
 sw  $t2, 0($t0)
 ```
+
+&A[i]=1004, &A[j]=1012, &A[i+1]=1008. The loaded values are 6 and 2; the sum is 8. Final A=[4,8,2,6,3].
 
 ### H08
 
@@ -656,6 +756,8 @@ OuterElse:
 Exit:
 ```
 
+(2,4,4): x=6, 5 instructions. (2,5,3): x=2, 5 instructions. (7,3,1): x=0, 3 instructions.
+
 ### H10
 
 ```asm
@@ -666,6 +768,8 @@ Exit:
 Exit:
 ```
 If either condition is false, skip the assignment.
+
+(1,3,4,5): x=15, 4 instructions. (1,3,4,4): x=10, 3 instructions. (3,1,4,5): x=10, 2 instructions.
 
 ### H11
 
@@ -772,6 +876,8 @@ Maximum=−2. Starting with zero would be wrong for this array.
 
 Replace with `beq $t2, $zero, End`, `sll $t3, $t0, 2`, and `addi $t0, $t0, 1`. Exit when i≥4; scale the index by 4; increment the index by 1.
 
+Addresses: 3000,3004,3008,3012. Running sums: 4,11,9,12. Final $t1=12.
+
 ### H18
 
 5 iterations; $t0=5, $t1=10. Counts: add=5, addi=8, bne=5; total=18. Cycles=5+8+20=33. Average CPI=33/18≈1.83.
@@ -782,6 +888,8 @@ Expansion: `slt $t0, $s0, $s2`; `beq $t0, $zero, End`. Four bodies and five test
 
 ### H20
 
-Index: 2 initialization + 8×8 non-optional loop instructions + Z increments + 2 final-test instructions = 68+Z. Pointer: 3 initialization + 8×5 non-optional loop instructions + Z increments + 1 final test = 44+Z. For Z=4: 72 vs 48, saving 24 instructions. Pointer avoids repeated shift/address addition and uses one equality test rather than slti+beq.
+Index: 2 + 8×8 + Z + 2 = 68+Z. Pointer: 3 + 8×5 + Z + 1 = 44+Z. For Z=4, counts=72 and 48. Reduction=(72−48)/72 × 100%=33.33%.
+
+Both programs have 8 lw instructions (each adds 2 extra cycles) and 25 control-flow instructions (9 beq, 8 bne, 8 j; each adds 1 extra cycle). Program A cycles=72+16+25=113; average CPI=113/72≈1.57. Program B cycles=48+16+25=89; average CPI=89/48≈1.85. With the same clock period, B is faster despite its higher average CPI.
 
 </details>
