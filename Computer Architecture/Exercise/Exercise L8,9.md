@@ -19,7 +19,7 @@
 - Use the real MIPS instructions taught in Lectures 8–9 (add, sub, addi, sll, srl, and/andi, or/ori, xor/xori, nor, lui, lw/sw, slt/slti, beq/bne, j). Labels are allowed. Do not use pseudo-instructions in your solution.
 - Reverse translations should preserve the effects on mapped variables and memory, not temporary register values. Equivalent C expressions and structured loops are accepted.
 - These are original exercises combining the methods in the lecture PDFs, not official exam questions. Hard exercises combine arrays, loops, decisions and bitwise operations; no new instruction types are required.
-- Try the questions before opening the solutions below.
+- Try each exercise first, then click **Show answer** immediately below that question. Click again to hide it. The answers are sample translations; other equivalent solutions are accepted.
 
 ## Easy — 15 exercises
 
@@ -35,6 +35,15 @@ Translate the following C code into MIPS assembly.
 a = b + c;
 ```
 
+<details>
+<summary>Show answer — E01</summary>
+
+```asm
+add $s0, $s1, $s2
+```
+
+</details>
+
 ---
 
 #### E02 — Subtraction (C → MIPS)
@@ -46,6 +55,15 @@ Translate the following C code into MIPS assembly.
 ```c
 a = c - b;
 ```
+
+<details>
+<summary>Show answer — E02</summary>
+
+```asm
+sub $s0, $s2, $s1
+```
+
+</details>
 
 ---
 
@@ -59,6 +77,15 @@ Translate the following C code into MIPS assembly.
 a = b + 17;
 ```
 
+<details>
+<summary>Show answer — E03</summary>
+
+```asm
+addi $s0, $s1, 17
+```
+
+</details>
+
 ---
 
 #### E04 — Immediate subtraction (C → MIPS)
@@ -70,6 +97,15 @@ Translate the following C code into MIPS assembly.
 ```c
 a = a - 12;
 ```
+
+<details>
+<summary>Show answer — E04</summary>
+
+```asm
+addi $s0, $s0, -12
+```
+
+</details>
 
 ---
 
@@ -83,6 +119,15 @@ Translate the following C code into MIPS assembly.
 a = b;
 ```
 
+<details>
+<summary>Show answer — E05</summary>
+
+```asm
+add $s0, $s1, $zero
+```
+
+</details>
+
 ---
 
 #### E06 — Initialize (C → MIPS)
@@ -94,6 +139,15 @@ Translate the following C code into MIPS assembly.
 ```c
 x = 25;
 ```
+
+<details>
+<summary>Show answer — E06</summary>
+
+```asm
+addi $s0, $zero, 25
+```
+
+</details>
 
 ---
 
@@ -107,6 +161,15 @@ Translate the following C code into MIPS assembly.
 x = y * 8u;
 ```
 
+<details>
+<summary>Show answer — E07</summary>
+
+```asm
+sll $s0, $s1, 3
+```
+
+</details>
+
 ---
 
 #### E08 — Unsigned division (C → MIPS)
@@ -118,6 +181,15 @@ Translate the following C code into MIPS assembly.
 ```c
 x = y / 4u;
 ```
+
+<details>
+<summary>Show answer — E08</summary>
+
+```asm
+srl $s0, $s1, 2
+```
+
+</details>
 
 ---
 
@@ -131,6 +203,15 @@ Translate the following C code into MIPS assembly.
 a = b & 0xFFu;
 ```
 
+<details>
+<summary>Show answer — E09</summary>
+
+```asm
+andi $s0, $s1, 0xFF
+```
+
+</details>
+
 ---
 
 #### E10 — Bitwise OR (C → MIPS)
@@ -142,6 +223,15 @@ Translate the following C code into MIPS assembly.
 ```c
 a = b | 0x30u;
 ```
+
+<details>
+<summary>Show answer — E10</summary>
+
+```asm
+ori $s0, $s1, 0x30
+```
+
+</details>
 
 ---
 
@@ -155,6 +245,15 @@ Translate the following C code into MIPS assembly.
 x = A[3];
 ```
 
+<details>
+<summary>Show answer — E11</summary>
+
+```asm
+lw $s0, 12($s1)
+```
+
+</details>
+
 ---
 
 #### E12 — Store array element (C → MIPS)
@@ -166,6 +265,15 @@ Translate the following C code into MIPS assembly.
 ```c
 A[5] = x;
 ```
+
+<details>
+<summary>Show answer — E12</summary>
+
+```asm
+sw $s0, 20($s1)
+```
+
+</details>
 
 ---
 
@@ -182,6 +290,15 @@ Translate the following MIPS assembly into equivalent C code.
 sub $s0, $s1, $s2
 ```
 
+<details>
+<summary>Show answer — E13</summary>
+
+```c
+a = b - c;
+```
+
+</details>
+
 ---
 
 #### E14 — Logical shift (MIPS → C)
@@ -194,6 +311,15 @@ Translate the following MIPS assembly into equivalent C code.
 sll $s0, $s1, 5
 ```
 
+<details>
+<summary>Show answer — E14</summary>
+
+```c
+a = b << 5;
+```
+
+</details>
+
 ---
 
 #### E15 — Array store (MIPS → C)
@@ -205,6 +331,15 @@ Translate the following MIPS assembly into equivalent C code.
 ```asm
 sw $s0, 16($s1)
 ```
+
+<details>
+<summary>Show answer — E15</summary>
+
+```c
+A[4] = x;
+```
+
+</details>
 
 ## Medium — 15 exercises
 
@@ -220,6 +355,17 @@ Translate the following C code into MIPS assembly.
 f = (a + b) - (c + d);
 ```
 
+<details>
+<summary>Show answer — M01</summary>
+
+```asm
+add $t0, $s1, $s2
+add $t1, $s3, $s4
+sub $s0, $t0, $t1
+```
+
+</details>
+
 ---
 
 #### M02 — Arithmetic and immediate (C → MIPS)
@@ -231,6 +377,16 @@ Translate the following C code into MIPS assembly.
 ```c
 x = a - b + 21;
 ```
+
+<details>
+<summary>Show answer — M02</summary>
+
+```asm
+sub $t0, $s1, $s2
+addi $s0, $t0, 21
+```
+
+</details>
 
 ---
 
@@ -244,6 +400,16 @@ Translate the following C code into MIPS assembly.
 x = (y >> 8) & 0xFFu;
 ```
 
+<details>
+<summary>Show answer — M03</summary>
+
+```asm
+srl $t0, $s1, 8
+andi $s0, $t0, 0xFF
+```
+
+</details>
+
 ---
 
 #### M04 — Bitwise complement and XOR (C → MIPS)
@@ -255,6 +421,16 @@ Translate the following C code into MIPS assembly.
 ```c
 x = ~(a ^ b);
 ```
+
+<details>
+<summary>Show answer — M04</summary>
+
+```asm
+xor $t0, $s1, $s2
+nor $s0, $t0, $zero
+```
+
+</details>
 
 ---
 
@@ -268,6 +444,16 @@ Translate the following C code into MIPS assembly.
 x = 0xABCD1234u;
 ```
 
+<details>
+<summary>Show answer — M05</summary>
+
+```asm
+lui $s0, 0xABCD
+ori $s0, $s0, 0x1234
+```
+
+</details>
+
 ---
 
 #### M06 — Fixed array indices (C → MIPS)
@@ -279,6 +465,17 @@ Translate the following C code into MIPS assembly.
 ```c
 A[6] = A[2] + h;
 ```
+
+<details>
+<summary>Show answer — M06</summary>
+
+```asm
+lw $t0, 8($s0)
+add $t0, $t0, $s1
+sw $t0, 24($s0)
+```
+
+</details>
 
 ---
 
@@ -292,6 +489,17 @@ Translate the following C code into MIPS assembly.
 x = A[i];
 ```
 
+<details>
+<summary>Show answer — M07</summary>
+
+```asm
+sll $t0, $s1, 2
+add $t0, $s0, $t0
+lw $s2, 0($t0)
+```
+
+</details>
+
 ---
 
 #### M08 — If statement (C → MIPS)
@@ -304,6 +512,17 @@ Translate the following C code into MIPS assembly.
 if (a != b)
     x = x + 4;
 ```
+
+<details>
+<summary>Show answer — M08</summary>
+
+```asm
+    beq $s0, $s1, End
+    addi $s2, $s2, 4
+End:
+```
+
+</details>
 
 ---
 
@@ -320,6 +539,20 @@ else
     x = a - b;
 ```
 
+<details>
+<summary>Show answer — M09</summary>
+
+```asm
+    bne $s0, $s1, Else
+    add $s2, $s0, $s1
+    j End
+Else:
+    sub $s2, $s0, $s1
+End:
+```
+
+</details>
+
 ---
 
 #### M10 — Signed comparison (C → MIPS)
@@ -334,6 +567,15 @@ if (a < b)
 else
     x = 0;
 ```
+
+<details>
+<summary>Show answer — M10</summary>
+
+```asm
+slt $s2, $s0, $s1
+```
+
+</details>
 
 ---
 
@@ -350,6 +592,21 @@ while (i < 10) {
 }
 ```
 
+<details>
+<summary>Show answer — M11</summary>
+
+```asm
+Loop:
+    slti $t0, $s0, 10
+    beq $t0, $zero, End
+    addi $s1, $s1, 3
+    addi $s0, $s0, 1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### M12 — For loop (C → MIPS)
@@ -364,6 +621,23 @@ for (i = 0; i < 8; i++) {
     sum = sum + i;
 }
 ```
+
+<details>
+<summary>Show answer — M12</summary>
+
+```asm
+    addi $s1, $zero, 0
+    addi $s0, $zero, 0
+Loop:
+    slti $t0, $s0, 8
+    beq $t0, $zero, End
+    add $s1, $s1, $s0
+    addi $s0, $s0, 1
+    j Loop
+End:
+```
+
+</details>
 
 ---
 
@@ -382,6 +656,15 @@ sub $t1, $s2, $s3
 add $s4, $t0, $t1
 ```
 
+<details>
+<summary>Show answer — M13</summary>
+
+```c
+f = (a + b) + (c - d);
+```
+
+</details>
+
 ---
 
 #### M14 — Array expression (MIPS → C)
@@ -395,6 +678,15 @@ lw $t0, 4($s0)
 sub $t0, $t0, $s1
 sw $t0, 12($s0)
 ```
+
+<details>
+<summary>Show answer — M14</summary>
+
+```c
+A[3] = A[1] - x;
+```
+
+</details>
 
 ---
 
@@ -414,6 +706,18 @@ Else:
 End:
 ```
 
+<details>
+<summary>Show answer — M15</summary>
+
+```c
+if (a < b)
+    x = 5;
+else
+    x = 9;
+```
+
+</details>
+
 ## Hard — 20 exercises
 
 ### Type A — C to MIPS (16)
@@ -427,6 +731,23 @@ Translate the following C code into MIPS assembly.
 ```c
 A[i] = A[j] - h + A[i+1];
 ```
+
+<details>
+<summary>Show answer — H01</summary>
+
+```asm
+sll $t0, $s1, 2
+add $t0, $s0, $t0
+sll $t1, $s2, 2
+add $t1, $s0, $t1
+lw $t2, 0($t1)
+sub $t2, $t2, $s3
+lw $t3, 4($t0)
+add $t2, $t2, $t3
+sw $t2, 0($t0)
+```
+
+</details>
 
 ---
 
@@ -442,6 +763,22 @@ A[i] = A[j];
 A[j] = temp;
 ```
 
+<details>
+<summary>Show answer — H02</summary>
+
+```asm
+sll $t0, $s1, 2
+add $t0, $s0, $t0
+sll $t1, $s2, 2
+add $t1, $s0, $t1
+lw $t2, 0($t0)
+lw $t3, 0($t1)
+sw $t3, 0($t0)
+sw $t2, 0($t1)
+```
+
+</details>
+
 ---
 
 #### H03 — Bit field replacement (C → MIPS)
@@ -453,6 +790,20 @@ Translate the following C code into MIPS assembly.
 ```c
 x = (x & 0xFFFF00FFu) | ((y & 0xFFu) << 8);
 ```
+
+<details>
+<summary>Show answer — H03</summary>
+
+```asm
+lui $t0, 0xFFFF
+ori $t0, $t0, 0x00FF
+and $s0, $s0, $t0
+andi $t1, $s1, 0xFF
+sll $t1, $t1, 8
+or $s0, $s0, $t1
+```
+
+</details>
 
 ---
 
@@ -471,6 +822,25 @@ if (a < b) {
 }
 ```
 
+<details>
+<summary>Show answer — H04</summary>
+
+```asm
+    slt $t0, $s0, $s1
+    beq $t0, $zero, OuterElse
+    bne $s1, $s2, InnerElse
+    add $s3, $s0, $s2
+    j End
+InnerElse:
+    sub $s3, $s1, $s2
+    j End
+OuterElse:
+    add $s3, $zero, $zero
+End:
+```
+
+</details>
+
 ---
 
 #### H05 — Compound AND condition (C → MIPS)
@@ -487,6 +857,22 @@ if (a < b && c != d) {
 }
 ```
 
+<details>
+<summary>Show answer — H05</summary>
+
+```asm
+    slt $t0, $s0, $s1
+    beq $t0, $zero, Else
+    beq $s2, $s3, Else
+    addi $s4, $s4, 5
+    j End
+Else:
+    addi $s4, $s4, -2
+End:
+```
+
+</details>
+
 ---
 
 #### H06 — Compound OR condition (C → MIPS)
@@ -501,6 +887,22 @@ if (a >= b || c == d)
 else
     x = b + c;
 ```
+
+<details>
+<summary>Show answer — H06</summary>
+
+```asm
+    slt $t0, $s0, $s1
+    beq $t0, $zero, True
+    beq $s2, $s3, True
+    add $s4, $s1, $s2
+    j End
+True:
+    sub $s4, $s0, $s3
+End:
+```
+
+</details>
 
 ---
 
@@ -517,6 +919,28 @@ for (i = 0; i < 12; i++) {
 }
 ```
 
+<details>
+<summary>Show answer — H07</summary>
+
+```asm
+    addi $s1, $zero, 0
+    addi $s2, $zero, 0
+Loop:
+    slti $t0, $s2, 12
+    beq $t0, $zero, End
+    sll $t1, $s2, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    bne $t2, $zero, Skip
+    addi $s1, $s1, 1
+Skip:
+    addi $s2, $s2, 1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### H08 — Sum positive elements (pointer method) (C → MIPS)
@@ -531,6 +955,27 @@ for (p = A, end = A + 10; p != end; p++) {
     if (*p > 0) sum += *p;
 }
 ```
+
+<details>
+<summary>Show answer — H08</summary>
+
+```asm
+    addi $s1, $zero, 0
+    add $t0, $s0, $zero
+    addi $t1, $s0, 40
+Loop:
+    beq $t0, $t1, End
+    lw $t2, 0($t0)
+    slt $t3, $zero, $t2
+    beq $t3, $zero, Skip
+    add $s1, $s1, $t2
+Skip:
+    addi $t0, $t0, 4
+    j Loop
+End:
+```
+
+</details>
 
 ---
 
@@ -547,6 +992,32 @@ for (i = 0; i < 6; i++) {
 }
 ```
 
+<details>
+<summary>Show answer — H09</summary>
+
+```asm
+    addi $s2, $zero, 0
+Loop:
+    slti $t0, $s2, 6
+    beq $t0, $zero, End
+    sll $t1, $s2, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    slt $t3, $t2, $s1
+    beq $t3, $zero, Else
+    addi $t2, $t2, 1
+    j Save
+Else:
+    addi $t2, $t2, -1
+Save:
+    sw $t2, 0($t1)
+    addi $s2, $s2, 1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### H10 — Maximum in nonempty array (C → MIPS)
@@ -562,6 +1033,29 @@ for (i = 1; i < 8; i++) {
 }
 ```
 
+<details>
+<summary>Show answer — H10</summary>
+
+```asm
+    lw $s1, 0($s0)
+    addi $s2, $zero, 1
+Loop:
+    slti $t0, $s2, 8
+    beq $t0, $zero, End
+    sll $t1, $s2, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    slt $t3, $s1, $t2
+    beq $t3, $zero, Skip
+    add $s1, $t2, $zero
+Skip:
+    addi $s2, $s2, 1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### H11 — Copy between arrays (pointers) (C → MIPS)
@@ -575,6 +1069,26 @@ for (p = A, q = B, end = A + 8; p != end; p++, q++) {
     *q = *p + 7;
 }
 ```
+
+<details>
+<summary>Show answer — H11</summary>
+
+```asm
+    add $t0, $s0, $zero
+    add $t1, $s1, $zero
+    addi $t2, $s0, 32
+Loop:
+    beq $t0, $t2, End
+    lw $t3, 0($t0)
+    addi $t3, $t3, 7
+    sw $t3, 0($t1)
+    addi $t0, $t0, 4
+    addi $t1, $t1, 4
+    j Loop
+End:
+```
+
+</details>
 
 ---
 
@@ -594,6 +1108,29 @@ for (i = 0; i < 10; i++) {
 }
 ```
 
+<details>
+<summary>Show answer — H12</summary>
+
+```asm
+    addi $s2, $zero, -1
+    addi $s3, $zero, 0
+Loop:
+    slti $t0, $s3, 10
+    beq $t0, $zero, End
+    sll $t1, $s3, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    bne $t2, $s1, Next
+    add $s2, $s3, $zero
+    j End
+Next:
+    addi $s3, $s3, 1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### H13 — Count even values (C → MIPS)
@@ -608,6 +1145,29 @@ for (i = 0; i < 16; i++) {
     if ((A[i] & 1u) == 0u) count++;
 }
 ```
+
+<details>
+<summary>Show answer — H13</summary>
+
+```asm
+    addi $s1, $zero, 0
+    addi $s2, $zero, 0
+Loop:
+    slti $t0, $s2, 16
+    beq $t0, $zero, End
+    sll $t1, $s2, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    andi $t2, $t2, 1
+    bne $t2, $zero, Skip
+    addi $s1, $s1, 1
+Skip:
+    addi $s2, $s2, 1
+    j Loop
+End:
+```
+
+</details>
 
 ---
 
@@ -625,6 +1185,31 @@ for (i = 0; i < 4; i++) {
     }
 }
 ```
+
+<details>
+<summary>Show answer — H14</summary>
+
+```asm
+    addi $s2, $zero, 0
+    addi $s0, $zero, 0
+Outer:
+    slti $t0, $s0, 4
+    beq $t0, $zero, End
+    addi $s1, $zero, 0
+Inner:
+    slti $t0, $s1, 3
+    beq $t0, $zero, NextOuter
+    add $t1, $s0, $s1
+    add $s2, $s2, $t1
+    addi $s1, $s1, 1
+    j Inner
+NextOuter:
+    addi $s0, $s0, 1
+    j Outer
+End:
+```
+
+</details>
 
 ---
 
@@ -646,6 +1231,31 @@ while (i < j) {
 }
 ```
 
+<details>
+<summary>Show answer — H15</summary>
+
+```asm
+    addi $s1, $zero, 0
+    addi $s2, $zero, 7
+Loop:
+    slt $t0, $s1, $s2
+    beq $t0, $zero, End
+    sll $t1, $s1, 2
+    add $t1, $s0, $t1
+    sll $t2, $s2, 2
+    add $t2, $s0, $t2
+    lw $t3, 0($t1)
+    lw $t4, 0($t2)
+    sw $t4, 0($t1)
+    sw $t3, 0($t2)
+    addi $s1, $s1, 1
+    addi $s2, $s2, -1
+    j Loop
+End:
+```
+
+</details>
+
 ---
 
 #### H16 — Count values in a range (C → MIPS)
@@ -661,6 +1271,31 @@ for (i = 0; i < 20; i++) {
         count++;
 }
 ```
+
+<details>
+<summary>Show answer — H16</summary>
+
+```asm
+    addi $s3, $zero, 0
+    addi $s4, $zero, 0
+Loop:
+    slti $t0, $s4, 20
+    beq $t0, $zero, End
+    sll $t1, $s4, 2
+    add $t1, $s0, $t1
+    lw $t2, 0($t1)
+    slt $t3, $t2, $s1
+    bne $t3, $zero, Skip
+    slt $t3, $t2, $s2
+    beq $t3, $zero, Skip
+    addi $s3, $s3, 1
+Skip:
+    addi $s4, $s4, 1
+    j Loop
+End:
+```
+
+</details>
 
 ---
 
@@ -688,6 +1323,18 @@ Skip:
 End:
 ```
 
+<details>
+<summary>Show answer — H17</summary>
+
+```c
+sum = 0;
+for (i = 0; i < 12; i++) {
+    if ((i & 1) == 0) sum += i;
+}
+```
+
+</details>
+
 ---
 
 #### H18 — Array update with pointer (MIPS → C)
@@ -710,6 +1357,17 @@ Skip:
     j Loop
 End:
 ```
+
+<details>
+<summary>Show answer — H18</summary>
+
+```c
+for (int *p = A; p != A + 6; p++) {
+    if (*p > h) *p = h;
+}
+```
+
+</details>
 
 ---
 
@@ -741,6 +1399,20 @@ NextOuter:
 End:
 ```
 
+<details>
+<summary>Show answer — H19</summary>
+
+```c
+count = 0;
+for (i = 0; i < 5; i++) {
+    for (j = 0; j < 4; j++) {
+        if (i < j) count++;
+    }
+}
+```
+
+</details>
+
 ---
 
 #### H20 — Array search with early exit (MIPS → C)
@@ -768,551 +1440,8 @@ Next:
 End:
 ```
 
----
-
-## Answer Key
-
-These are sample translations; other equivalent solutions are accepted.
-
 <details>
-<summary>Easy solutions (15)</summary>
-
-#### E01 — Addition
-
-```asm
-add $s0, $s1, $s2
-```
-
-#### E02 — Subtraction
-
-```asm
-sub $s0, $s2, $s1
-```
-
-#### E03 — Immediate addition
-
-```asm
-addi $s0, $s1, 17
-```
-
-#### E04 — Immediate subtraction
-
-```asm
-addi $s0, $s0, -12
-```
-
-#### E05 — Assignment
-
-```asm
-add $s0, $s1, $zero
-```
-
-#### E06 — Initialize
-
-```asm
-addi $s0, $zero, 25
-```
-
-#### E07 — Multiply by power of two
-
-```asm
-sll $s0, $s1, 3
-```
-
-#### E08 — Unsigned division
-
-```asm
-srl $s0, $s1, 2
-```
-
-#### E09 — Bitwise AND
-
-```asm
-andi $s0, $s1, 0xFF
-```
-
-#### E10 — Bitwise OR
-
-```asm
-ori $s0, $s1, 0x30
-```
-
-#### E11 — Load array element
-
-```asm
-lw $s0, 12($s1)
-```
-
-#### E12 — Store array element
-
-```asm
-sw $s0, 20($s1)
-```
-
-#### E13 — Arithmetic
-
-```c
-a = b - c;
-```
-
-#### E14 — Logical shift
-
-```c
-a = b << 5;
-```
-
-#### E15 — Array store
-
-```c
-A[4] = x;
-```
-
-</details>
-
-<details>
-<summary>Medium solutions (15)</summary>
-
-#### M01 — Complex expression
-
-```asm
-add $t0, $s1, $s2
-add $t1, $s3, $s4
-sub $s0, $t0, $t1
-```
-
-#### M02 — Arithmetic and immediate
-
-```asm
-sub $t0, $s1, $s2
-addi $s0, $t0, 21
-```
-
-#### M03 — Mask and shift
-
-```asm
-srl $t0, $s1, 8
-andi $s0, $t0, 0xFF
-```
-
-#### M04 — Bitwise complement and XOR
-
-```asm
-xor $t0, $s1, $s2
-nor $s0, $t0, $zero
-```
-
-#### M05 — Large constant
-
-```asm
-lui $s0, 0xABCD
-ori $s0, $s0, 0x1234
-```
-
-#### M06 — Fixed array indices
-
-```asm
-lw $t0, 8($s0)
-add $t0, $t0, $s1
-sw $t0, 24($s0)
-```
-
-#### M07 — Variable array index
-
-```asm
-sll $t0, $s1, 2
-add $t0, $s0, $t0
-lw $s2, 0($t0)
-```
-
-#### M08 — If statement
-
-```asm
-    beq $s0, $s1, End
-    addi $s2, $s2, 4
-End:
-```
-
-#### M09 — If-else
-
-```asm
-    bne $s0, $s1, Else
-    add $s2, $s0, $s1
-    j End
-Else:
-    sub $s2, $s0, $s1
-End:
-```
-
-#### M10 — Signed comparison
-
-```asm
-slt $s2, $s0, $s1
-```
-
-#### M11 — While loop
-
-```asm
-Loop:
-    slti $t0, $s0, 10
-    beq $t0, $zero, End
-    addi $s1, $s1, 3
-    addi $s0, $s0, 1
-    j Loop
-End:
-```
-
-#### M12 — For loop
-
-```asm
-    addi $s1, $zero, 0
-    addi $s0, $zero, 0
-Loop:
-    slti $t0, $s0, 8
-    beq $t0, $zero, End
-    add $s1, $s1, $s0
-    addi $s0, $s0, 1
-    j Loop
-End:
-```
-
-#### M13 — Arithmetic expression
-
-```c
-f = (a + b) + (c - d);
-```
-
-#### M14 — Array expression
-
-```c
-A[3] = A[1] - x;
-```
-
-#### M15 — If-else
-
-```c
-if (a < b)
-    x = 5;
-else
-    x = 9;
-```
-
-</details>
-
-<details>
-<summary>Hard solutions (20)</summary>
-
-#### H01 — Two variable indices
-
-```asm
-sll $t0, $s1, 2
-add $t0, $s0, $t0
-sll $t1, $s2, 2
-add $t1, $s0, $t1
-lw $t2, 0($t1)
-sub $t2, $t2, $s3
-lw $t3, 4($t0)
-add $t2, $t2, $t3
-sw $t2, 0($t0)
-```
-
-#### H02 — Swap nonadjacent elements
-
-```asm
-sll $t0, $s1, 2
-add $t0, $s0, $t0
-sll $t1, $s2, 2
-add $t1, $s0, $t1
-lw $t2, 0($t0)
-lw $t3, 0($t1)
-sw $t3, 0($t0)
-sw $t2, 0($t1)
-```
-
-#### H03 — Bit field replacement
-
-```asm
-lui $t0, 0xFFFF
-ori $t0, $t0, 0x00FF
-and $s0, $s0, $t0
-andi $t1, $s1, 0xFF
-sll $t1, $t1, 8
-or $s0, $s0, $t1
-```
-
-#### H04 — Nested if-else
-
-```asm
-    slt $t0, $s0, $s1
-    beq $t0, $zero, OuterElse
-    bne $s1, $s2, InnerElse
-    add $s3, $s0, $s2
-    j End
-InnerElse:
-    sub $s3, $s1, $s2
-    j End
-OuterElse:
-    add $s3, $zero, $zero
-End:
-```
-
-#### H05 — Compound AND condition
-
-```asm
-    slt $t0, $s0, $s1
-    beq $t0, $zero, Else
-    beq $s2, $s3, Else
-    addi $s4, $s4, 5
-    j End
-Else:
-    addi $s4, $s4, -2
-End:
-```
-
-#### H06 — Compound OR condition
-
-```asm
-    slt $t0, $s0, $s1
-    beq $t0, $zero, True
-    beq $s2, $s3, True
-    add $s4, $s1, $s2
-    j End
-True:
-    sub $s4, $s0, $s3
-End:
-```
-
-#### H07 — Count zero elements (index method)
-
-```asm
-    addi $s1, $zero, 0
-    addi $s2, $zero, 0
-Loop:
-    slti $t0, $s2, 12
-    beq $t0, $zero, End
-    sll $t1, $s2, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    bne $t2, $zero, Skip
-    addi $s1, $s1, 1
-Skip:
-    addi $s2, $s2, 1
-    j Loop
-End:
-```
-
-#### H08 — Sum positive elements (pointer method)
-
-```asm
-    addi $s1, $zero, 0
-    add $t0, $s0, $zero
-    addi $t1, $s0, 40
-Loop:
-    beq $t0, $t1, End
-    lw $t2, 0($t0)
-    slt $t3, $zero, $t2
-    beq $t3, $zero, Skip
-    add $s1, $s1, $t2
-Skip:
-    addi $t0, $t0, 4
-    j Loop
-End:
-```
-
-#### H09 — Conditional array update
-
-```asm
-    addi $s2, $zero, 0
-Loop:
-    slti $t0, $s2, 6
-    beq $t0, $zero, End
-    sll $t1, $s2, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    slt $t3, $t2, $s1
-    beq $t3, $zero, Else
-    addi $t2, $t2, 1
-    j Save
-Else:
-    addi $t2, $t2, -1
-Save:
-    sw $t2, 0($t1)
-    addi $s2, $s2, 1
-    j Loop
-End:
-```
-
-#### H10 — Maximum in nonempty array
-
-```asm
-    lw $s1, 0($s0)
-    addi $s2, $zero, 1
-Loop:
-    slti $t0, $s2, 8
-    beq $t0, $zero, End
-    sll $t1, $s2, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    slt $t3, $s1, $t2
-    beq $t3, $zero, Skip
-    add $s1, $t2, $zero
-Skip:
-    addi $s2, $s2, 1
-    j Loop
-End:
-```
-
-#### H11 — Copy between arrays (pointers)
-
-```asm
-    add $t0, $s0, $zero
-    add $t1, $s1, $zero
-    addi $t2, $s0, 32
-Loop:
-    beq $t0, $t2, End
-    lw $t3, 0($t0)
-    addi $t3, $t3, 7
-    sw $t3, 0($t1)
-    addi $t0, $t0, 4
-    addi $t1, $t1, 4
-    j Loop
-End:
-```
-
-#### H12 — Search for first match
-
-```asm
-    addi $s2, $zero, -1
-    addi $s3, $zero, 0
-Loop:
-    slti $t0, $s3, 10
-    beq $t0, $zero, End
-    sll $t1, $s3, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    bne $t2, $s1, Next
-    add $s2, $s3, $zero
-    j End
-Next:
-    addi $s3, $s3, 1
-    j Loop
-End:
-```
-
-#### H13 — Count even values
-
-```asm
-    addi $s1, $zero, 0
-    addi $s2, $zero, 0
-Loop:
-    slti $t0, $s2, 16
-    beq $t0, $zero, End
-    sll $t1, $s2, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    andi $t2, $t2, 1
-    bne $t2, $zero, Skip
-    addi $s1, $s1, 1
-Skip:
-    addi $s2, $s2, 1
-    j Loop
-End:
-```
-
-#### H14 — Nested loops
-
-```asm
-    addi $s2, $zero, 0
-    addi $s0, $zero, 0
-Outer:
-    slti $t0, $s0, 4
-    beq $t0, $zero, End
-    addi $s1, $zero, 0
-Inner:
-    slti $t0, $s1, 3
-    beq $t0, $zero, NextOuter
-    add $t1, $s0, $s1
-    add $s2, $s2, $t1
-    addi $s1, $s1, 1
-    j Inner
-NextOuter:
-    addi $s0, $s0, 1
-    j Outer
-End:
-```
-
-#### H15 — Reverse an array in place
-
-```asm
-    addi $s1, $zero, 0
-    addi $s2, $zero, 7
-Loop:
-    slt $t0, $s1, $s2
-    beq $t0, $zero, End
-    sll $t1, $s1, 2
-    add $t1, $s0, $t1
-    sll $t2, $s2, 2
-    add $t2, $s0, $t2
-    lw $t3, 0($t1)
-    lw $t4, 0($t2)
-    sw $t4, 0($t1)
-    sw $t3, 0($t2)
-    addi $s1, $s1, 1
-    addi $s2, $s2, -1
-    j Loop
-End:
-```
-
-#### H16 — Count values in a range
-
-```asm
-    addi $s3, $zero, 0
-    addi $s4, $zero, 0
-Loop:
-    slti $t0, $s4, 20
-    beq $t0, $zero, End
-    sll $t1, $s4, 2
-    add $t1, $s0, $t1
-    lw $t2, 0($t1)
-    slt $t3, $t2, $s1
-    bne $t3, $zero, Skip
-    slt $t3, $t2, $s2
-    beq $t3, $zero, Skip
-    addi $s3, $s3, 1
-Skip:
-    addi $s4, $s4, 1
-    j Loop
-End:
-```
-
-#### H17 — Loop with conditional accumulation
-
-```c
-sum = 0;
-for (i = 0; i < 12; i++) {
-    if ((i & 1) == 0) sum += i;
-}
-```
-
-#### H18 — Array update with pointer
-
-```c
-for (int *p = A; p != A + 6; p++) {
-    if (*p > h) *p = h;
-}
-```
-
-#### H19 — Nested loops and condition
-
-```c
-count = 0;
-for (i = 0; i < 5; i++) {
-    for (j = 0; j < 4; j++) {
-        if (i < j) count++;
-    }
-}
-```
-
-#### H20 — Array search with early exit
+<summary>Show answer — H20</summary>
 
 ```c
 pos = -1;
@@ -1325,3 +1454,5 @@ for (i = 0; i < 16; i++) {
 ```
 
 </details>
+
+---
